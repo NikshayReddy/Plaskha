@@ -118,4 +118,5 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Use CompressedStaticFilesStorage to avoid manifest requirement if collectstatic fails
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'

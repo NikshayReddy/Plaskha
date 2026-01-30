@@ -6,7 +6,16 @@ from django.db.models import Q
 
 class MedicalAgent:
     def __init__(self):
-        self.client = genai.Client(api_key=os.environ.get("GOOGLE_API_KEY"))
+        try:
+            api_key = os.environ.get("GOOGLE_API_KEY")
+            if not api_key:
+                print("WARNING: GOOGLE_API_KEY not found in environment variables.")
+                self.client = None
+            else:
+                self.client = genai.Client(api_key=api_key)
+        except Exception as e:
+            print(f"Error initializing Gemini Client: {e}")
+            self.client = None
 
     def search_medicines(self, query):
         """
